@@ -1,0 +1,12 @@
+{
+  "format": "decent-default-deployment-v1",
+  "contractName": "DecentEscrowV1",
+  "chainId": 8453,
+  "address": "0xe693Df57DF02a037eD462BF6d3cc225067235eD7",
+  "owner": "0xcAeEd8422fB5682C298B7F0971906d446fFd4e7a",
+  "deployer": "0xcAeEd8422fB5682C298B7F0971906d446fFd4e7a",
+  "transactionHash": "0x52dc1d2e859ea6996447c7e760776518fde184f33f70ed3a14d3885dd89e611a",
+  "blockNumber": 63474613,
+  "compiler": "0.8.30+commit.73712a01.Emscripten.clang",
+  "runtimeCodeHash": "0xb5090c07a0d27f1b6af1eb0f5a7c894974f68e4d9533b1c87dd998f0fb770c26"
+}

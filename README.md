@@ -7,7 +7,9 @@ New projects can start with `contracts/default/DecentEscrowV1.sol` and
 [`default/index.html`](default/index.html). Existing contracts, ABIs, addresses
 and the original interface are unchanged. This is **client-controlled work
 escrow, not loan collateral, neutral arbitration, or guaranteed worker payment**.
-No live deployment, consumer migration, ArtFi change or router change is included.
+**Live on Base:** [`0xe693Df57DF02a037eD462BF6d3cc225067235eD7`](https://basescan.org/address/0xe693Df57DF02a037eD462BF6d3cc225067235eD7) ([deployment record](default/deployment.json)). Open it at
+[`/default/`](https://thejollylama.github.io/DecentEscrow/default/). Prototype policy: the owner,
+decentagency.eth, can recover any asset held by the contract, including open orders.
 
 ### Terms and lifecycle
 
@@ -61,7 +63,9 @@ set `default/config.json` to `mode: "wallet"` with an independently verified
 `chainId` and V1 `address`. Empty configuration disables transactions. The preview
 always overrides configuration with its own local chain. Wallet mode checks chain
 and code presence and disconnects on wallet account/chain changes; code presence
-is **not** ABI/bytecode verification. No deployment script is provided.
+is **not** ABI/bytecode verification. `scripts/deploy-base.mjs` simulates a Base
+deployment against live state by default; `--broadcast` deploys, verifies the runtime
+code and writes `default/deployment.json` and `default/config.json`.
 
 ### Reuse decision and receiving tests
 
@@ -122,8 +126,8 @@ Specialized arbitration/collateral models need a separate version and tests.
 
 Everything in the Decent ecosystem now runs on Base Mainnet (chain ID `8453`).
 The application uses the chain selected in MetaMask and does not provide a
-second in-app network switch. Base deployment pending: the Base escrow address
-remains unset until the Remix migration deploys and verifies the contract.
+second in-app network switch. On Base, escrows use the V1 contract above through
+`default/`; the root page links there first.
 
 The Optimism escrow is retired. Its address is retained in `js/contract.js` as a
 legacy record for recovery and historical work only; do not use it for new
