@@ -120,14 +120,15 @@ Specialized arbitration/collateral models need a separate version and tests.
 
 ## Legacy interface: network migration
 
-Base Mainnet (chain ID `8453`) is the current deployment target. The application
-uses the chain selected in MetaMask and does not provide a second in-app network
-switch. The Base escrow address remains unset until the Remix migration deploys
-and verifies the contract.
+Everything in the Decent ecosystem now runs on Base Mainnet (chain ID `8453`).
+The application uses the chain selected in MetaMask and does not provide a
+second in-app network switch. Base deployment pending: the Base escrow address
+remains unset until the Remix migration deploys and verifies the contract.
 
-The existing Optimism escrow address is retained in `js/contract.js` as a legacy
-record for recovery and historical work only. New project flows should use Base
-and the shared Settlements Router where applicable.
+The Optimism escrow is retired. Its address is retained in `js/contract.js` as a
+legacy record for recovery and historical work only; do not use it for new
+escrows. New project flows should use Base and the shared Settlements Router
+where applicable.
 
 ## Local DecentHeader integration
 
@@ -138,7 +139,8 @@ Default wallet mode uses `DecentHead.getWallet().snapshot().provider`; account,
 chain and disconnect events invalidate contract controls. Synthetic preview
 actors remain separate: the header never claims a synthetic actor is a connected
 wallet. The configured chain and deployed bytecode remain operation gates.
-Legacy Optimism configuration is retained; unknown networks are unavailable.
+Retired Optimism configuration is retained as a record only; unknown networks
+are unavailable.
 The legacy entry now visibly reports disconnected, missing-bytecode and
 unsupported-network failures instead of leaving them in the replaced hidden
 toolbar. It checks deployed code before reading roles or exposing old ABI
