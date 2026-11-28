@@ -108,3 +108,20 @@ test('native rejection restores open state; reentry cannot settle twice', async 
   assert.equal(await receiver.callbackSucceeded(), false);
   assert.equal((await f.contract.orders(1)).settled, true);
 });
+
+test('prototype owner recovery moves held assets; others cannot', async () => {
+  await create();
+  await create(f.token.target);
+  assert.equal(await f.contract.owner(), f.addresses[0]);
+  await assert.rejects(() => f.contract.connect(f.signers[1]).recoverPrototype(ZeroAddress, f.addresses[1], 100));
+  await assert.rejects(() => f.contract.recoverPrototype(ZeroAddress, ZeroAddress, 100));
+  await mined(f.contract.recoverPrototype(f.token.target, f.addresses[2], 100));
+  assert.equal(await f.token.balanceOf(f.contract.target), 0n);
+  assert.equal(await f.token.balanceOf(f.addresses[2]), 1000100n);
+  await mined(f.contract.recoverPrototype(ZeroAddress, f.addresses[2], 100));
+  assert.equal(await f.provider.send('eth_getBalance', [f.contract.target, 'latest']), '0x0');
+  await assert.rejects(() => f.contract.connect(f.signers[1]).transferOwnership(f.addresses[1]));
+  await mined(f.contract.transferOwnership(f.addresses[1]));
+  assert.equal(await f.contract.owner(), f.addresses[1]);
+  await assert.rejects(() => f.contract.recoverPrototype(ZeroAddress, f.addresses[0], 1));
+});

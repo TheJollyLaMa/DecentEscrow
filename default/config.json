@@ -3,7 +3,7 @@
   "title": "DecentEscrow V1",
   "contractName": "DecentEscrowV1",
   "port": 4311,
-  "mode": "unconfigured",
-  "chainId": null,
-  "address": ""
+  "mode": "wallet",
+  "chainId": 8453,
+  "address": "0xe693Df57DF02a037eD462BF6d3cc225067235eD7"
 }
